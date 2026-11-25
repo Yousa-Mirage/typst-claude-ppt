@@ -11,10 +11,16 @@
   code: rgb("8a2424"),
 )
 
+// Keep apostrophes in the Latin face alongside the surrounding letters.
+#let font-chain(latin, cjk) = (
+  (name: latin, covers: "latin-in-cjk"),
+  (name: latin, covers: regex("['‘’]")),
+  cjk,
+)
 #let fonts = (
-  serif: ((name: "Anthropic Serif Web Text", covers: "latin-in-cjk"), "Source Han Serif SC"),
-  sans: ((name: "Anthropic Sans Web Text", covers: "latin-in-cjk"), "Source Han Sans SC"),
-  mono: ((name: "Anthropic Mono", covers: "latin-in-cjk"), "Source Han Serif SC"),
+  serif: font-chain("Anthropic Serif Web Text", "Source Han Serif SC"),
+  sans: font-chain("Anthropic Sans Web Text", "Source Han Sans SC"),
+  mono: font-chain("Anthropic Mono", "Source Han Serif SC"),
 )
 
 #let dimensions = (
