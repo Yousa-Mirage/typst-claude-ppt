@@ -46,16 +46,18 @@
   show math.equation: set text(font: ("Libertinus Math", "Source Han Serif SC"))
 
   set raw(theme: "../assets/claude.tmTheme")
+  
+  let item-spacing = 0.9em
   set list(
     indent: 0.15em,
     body-indent: 0.65em,
-    spacing: 0.6em,
+    spacing: item-spacing,
     marker: depth => text(fill: highlight, if depth == 0 { [•] } else { [◦] }),
   )
   set enum(
     indent: 0pt,
     body-indent: 0.65em,
-    spacing: 0.6em,
+    spacing: item-spacing,
     numbering: (..nums) => text(fill: highlight, numbering("1.", ..nums)),
   )
   set terms(spacing: 0.65em)
