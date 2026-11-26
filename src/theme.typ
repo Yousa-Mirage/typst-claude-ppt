@@ -52,7 +52,12 @@
     spacing: 0.6em,
     marker: depth => text(fill: highlight, if depth == 0 { [•] } else { [◦] }),
   )
-  set enum(indent: 0pt, body-indent: 0.65em, spacing: 0.6em)
+  set enum(
+    indent: 0pt,
+    body-indent: 0.65em,
+    spacing: 0.6em,
+    numbering: (..nums) => text(fill: highlight, numbering("1.", ..nums)),
+  )
   set terms(spacing: 0.65em)
 
   show raw: set text(font: fonts.mono)
