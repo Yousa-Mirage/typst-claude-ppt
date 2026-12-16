@@ -46,7 +46,7 @@
   show math.equation: set text(font: ("Libertinus Math", "New Computer Modern Math", "Source Han Serif SC"))
 
   set raw(theme: "../assets/claude.tmTheme")
-  
+
   let item-spacing = 0.9em
   set list(
     indent: 0.15em,
@@ -117,7 +117,9 @@
   show link: it => {
     if type(it.dest) == str {
       underline(stroke: 0.6pt + link-color, offset: 2pt, text(fill: link-color, it))
-    } else { it }
+    } else {
+      it
+    }
   }
   body
 }

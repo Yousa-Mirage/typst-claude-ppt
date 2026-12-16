@@ -1,3 +1,5 @@
+alias fmt := format
+
 # Compile with the bundled Anthropic fonts, so they need not be installed system-wide.
 typst-args := "--root . --font-path fonts"
 # A dev namespace that links @local/typst-claude-ppt to this checkout.
@@ -34,8 +36,6 @@ docs:
 
 # Rebuild every example PDF and screenshot.
 all: build quarto docs
-
-alias fmt := format
 
 # The other Quarto partials hold Pandoc template syntax, which typstyle cannot parse.
 # Format the Typst sources with typstyle.

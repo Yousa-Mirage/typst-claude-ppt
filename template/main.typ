@@ -1,11 +1,11 @@
-#import "@local/typst-claude-ppt:0.1.0": slides, card, two-columns
+#import "@local/typst-claude-ppt:0.1.0": card, slides, two-columns
 
 #show: slides.with(
   title: [你的演示标题],
   subtitle: [用一句话介绍你的主题],
   authors: ("你的名字",),
   date: "2026-10-30",
-  ratio: 16/9,
+  ratio: 16 / 9,
 )
 
 = 从问题出发

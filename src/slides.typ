@@ -6,13 +6,23 @@
 // Metadata and compact footers use textual content; the cover keeps markup.
 #let space-elem = [ ].func()
 #let plain(body) = {
-  if type(body) == str { body } else if type(body) != content { "" } else if body.has("text") {
+  if type(body) == str {
+    body
+  } else if type(body) != content {
+    ""
+  } else if body.has("text") {
     body.text
-  } else if body.has("children") { body.children.map(plain).sum(default: "") } else if body.has("body") {
+  } else if body.has("children") {
+    body.children.map(plain).sum(default: "")
+  } else if body.has("body") {
     plain(body.body)
   } else if body.func() == smartquote {
     if body.at("double", default: true) { "\"" } else { "'" }
-  } else if body.func() in (space-elem, linebreak, parbreak) { " " } else { "" }
+  } else if body.func() in (space-elem, linebreak, parbreak) {
+    " "
+  } else {
+    ""
+  }
 }
 
 // Sections number as `1`, topics under them as `1.1`; without sections, topics
@@ -33,14 +43,18 @@
 
 #let compact-label(label, width) = context {
   let chars = label.clusters()
-  if measure(label).width <= width { label } else {
+  if measure(label).width <= width {
+    label
+  } else {
     let low = 0
     let high = chars.len()
     while low < high {
       let middle = calc.ceil((low + high) / 2)
       if measure(chars.slice(0, middle).join() + "…").width <= width {
         low = middle
-      } else { high = middle - 1 }
+      } else {
+        high = middle - 1
+      }
     }
     chars.slice(0, low).join() + "…"
   }
@@ -198,7 +212,9 @@
   let displayed-date = if type(date) == datetime { date.display("[year]-[month]-[day]") } else { date }
   // Strings and content (as passed by Quarto) still yield PDF metadata when they hold an ISO date.
   let iso-date = plain(date).trim().match(regex("^(\\d{4})-(\\d{2})-(\\d{2})$"))
-  let metadata-date = if type(date) == datetime { date } else if iso-date != none {
+  let metadata-date = if type(date) == datetime {
+    date
+  } else if iso-date != none {
     let (year, month, day) = iso-date.captures.map(int)
     datetime(year: year, month: month, day: day)
   }
