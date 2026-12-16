@@ -76,7 +76,7 @@ typship download https://github.com/yousa-mirage/typst-claude-ppt
 | --- | --- | --- |
 | `title` | 必填 | 非空字符串或 Typst 文本内容 |
 | `subtitle` | `none` | 可选副标题，字符串或内容 |
-| `date` | `none` | 日期字符串或 `datetime`；`datetime` 显示为 YYYY-MM-DD |
+| `date` | `none` | 日期字符串、内容或 `datetime`；`datetime` 显示为 YYYY-MM-DD。`datetime` 与 YYYY-MM-DD 格式的日期会写入 PDF 元数据 |
 | `authors` | `()` | 作者字符串或字符串数组，也可省略 |
 | `ratio` | `16/9` | 只接受 `16/9` 和 `4/3` |
 | `footer` | `true` | 控制封面之后的左侧页脚及右侧页码 |

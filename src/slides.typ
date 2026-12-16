@@ -192,8 +192,14 @@
   assert(authors.all(it => type(it) == str), message: "authors must contain only strings")
   let authors = authors.filter(it => it.trim() != "")
   let displayed-date = if type(date) == datetime { date.display("[year]-[month]-[day]") } else { date }
+  // Strings and content (as passed by Quarto) still yield PDF metadata when they hold an ISO date.
+  let iso-date = plain(date).trim().match(regex("^(\\d{4})-(\\d{2})-(\\d{2})$"))
+  let metadata-date = if type(date) == datetime { date } else if iso-date != none {
+    let (year, month, day) = iso-date.captures.map(int)
+    datetime(year: year, month: month, day: day)
+  }
 
-  set document(title: title, author: authors, date: if type(date) == datetime { date } else { none })
+  set document(title: title, author: authors, date: metadata-date)
   show: theme.with(accent: accent)
   set heading(numbering: heading-numbering)
   set page(
