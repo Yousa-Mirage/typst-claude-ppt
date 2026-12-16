@@ -5,12 +5,15 @@
 #let content-heading = heading.where(level: 2)
 
 // Metadata and compact footers use textual content; the cover keeps markup.
+#let space-elem = [ ].func()
 #let plain(body) = {
   if type(body) == str { body } else if type(body) != content { "" } else if body.has("text") {
     body.text
-  } else if body.has("children") { body.children.map(plain).join() } else if body.has("body") {
+  } else if body.has("children") { body.children.map(plain).sum(default: "") } else if body.has("body") {
     plain(body.body)
-  } else if body.func() in (linebreak, parbreak) { " " } else { "" }
+  } else if body.func() == smartquote {
+    if body.at("double", default: true) { "\"" } else { "'" }
+  } else if body.func() in (space-elem, linebreak, parbreak) { " " } else { "" }
 }
 
 #let compact-label(label, width) = context {
@@ -32,6 +35,7 @@
   set text(font: fonts.sans, size: 8pt, fill: colors.muted)
   let author = authors.join("、")
   let label = if authors.len() == 0 { plain(title) } else { plain(title) + " | " + author }
+  let label = label.trim().replace(regex("\\s+"), " ")
   grid(
     columns: (1fr, auto),
     column-gutter: 12pt,
