@@ -43,7 +43,7 @@
   set par(leading: 0.65em, spacing: 1em, justify: false)
   show heading: set text(weight: "regular")
   set math.equation(numbering: none)
-  show math.equation: set text(font: ("Libertinus Math", "Source Han Serif SC"))
+  show math.equation: set text(font: ("Libertinus Math", "New Computer Modern Math", "Source Han Serif SC"))
 
   set raw(theme: "../assets/claude.tmTheme")
   
