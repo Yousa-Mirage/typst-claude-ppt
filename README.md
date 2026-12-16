@@ -83,7 +83,7 @@ typship download https://github.com/yousa-mirage/typst-claude-ppt
 | `toc` | `true` | 是否生成目录 |
 | `accent` | `true` | 默认使用橙色强调色；设为 `false` 时关闭强调色 |
 | `lang` | `"zh"` | 文本语言，影响断行、连字符、引号样式与引号字体等
-| `region` | `auto` | 地区代码；`auto` 在 `lang` 为 `"zh"` 时取 `"CN"`，否则不设置 |
+| `region` | `none` | 地区代码，如 `"TW"`、`"GB"`；影响标点位置、图表与参考文献的本地化用语 |
 
 ### 内容组件
 

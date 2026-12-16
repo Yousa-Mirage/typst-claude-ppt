@@ -203,14 +203,13 @@
   toc: true,
   accent: true,
   lang: "zh",
-  region: auto,
+  region: none,
 ) = {
   assert(title != none and plain(title).trim() != "", message: "title must be non-empty text or content")
   assert(ratio in (16 / 9, 4 / 3), message: "ratio must be 16/9 or 4/3")
   assert(type(footer) == bool and type(toc) == bool, message: "footer and toc must be booleans")
   assert(type(accent) == bool, message: "accent must be a boolean")
   assert(type(lang) == str, message: "lang must be a language code string")
-  let region = if region == auto { if lang == "zh" { "CN" } } else { region }
   let highlight = if accent { colors.accent } else { colors.ink }
   let authors = if authors == none { () } else if type(authors) == str { (authors,) } else { authors }
   assert(type(authors) == array, message: "authors must be a string or an array of strings")
