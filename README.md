@@ -1,6 +1,6 @@
 # Typst-Claude-PPT
 
-个人使用的 Claude 浅色风格 Typst 幻灯片模板，需要 Typst 0.13.0 及以上。[可查看完整演示 PDF](examples/showcase.pdf)。
+个人使用的 Claude 浅色风格 Typst 幻灯片模板，主要面向中文和英文场景。[可查看完整演示 PDF](examples/showcase.pdf)。
 
 同时包含对应的 [Quarto 扩展](#在-quarto-中使用)，可以在 Quarto 中使用，将 Quarto 文稿直接渲染为使用本模板的 PDF 幻灯片。
 
@@ -37,8 +37,6 @@ typship download https://github.com/yousa-mirage/typst-claude-ppt
 | 页脚、面板标题 | `AnthropicSans` → `Source Han Sans SC` |
 | 代码 | `AnthropicMono` → `Source Han Serif SC` |
 | 公式 | `Libertinus Math` → `New Computer Modern Math`（Typst 内置）→ `Source Han Serif SC` |
-
-`lang` 为中文、日文或韩文时，“” 等中西文共用的标点使用思源字体，撇号和单引号仍使用 Anthropic 字体；其他语言下，这些标点都使用 Anthropic 字体。
 
 ## 文稿写法
 
@@ -84,7 +82,7 @@ typship download https://github.com/yousa-mirage/typst-claude-ppt
 | `footer` | `true` | 控制封面之后的左侧页脚及右侧页码 |
 | `toc` | `true` | 是否生成目录 |
 | `accent` | `true` | 默认使用橙色强调色；设为 `false` 时关闭强调色 |
-| `lang` | `"zh"` | 文本语言，影响断行、连字符、引号样式与引号字体。为 `"zh"` 时目录标题为「目录」，作者以「、」分隔；其他语言使用 `Contents` 与 `, ` |
+| `lang` | `"zh"` | 文本语言，影响断行、连字符、引号样式与引号字体等
 | `region` | `auto` | 地区代码；`auto` 在 `lang` 为 `"zh"` 时取 `"CN"`，否则不设置 |
 
 ### 内容组件
@@ -97,9 +95,9 @@ typship download https://github.com/yousa-mirage/typst-claude-ppt
 
 | 写法 | 用途 |
 | --- | --- |
-| `#card(title: [标题])[内容]` | 带细边框的卡片，标题可省略 |
+| `#card(title: [标题])[内容]` | 带细边框的卡片，可添加标题 |
 | `#callout(title: none)[内容]` | 带橙色侧线的提示区，可添加标题 |
-| `#two-columns([左侧], [右侧])` | 等宽双栏，可放卡片或图片 |
+| `#two-columns([左侧], [右侧])` | 等宽双栏，可放内容、卡片或图片 |
 
 ## 在 Quarto 中使用
 
@@ -160,7 +158,7 @@ quarto render slides.qmd
       footer: false
       accent: false
   ```
-- 原生参考文献处理会将参考文献放在单独的内容页。标题默认随 `lang` 由 Typst 决定（中文为「参考文献」，英文为 `Bibliography`），可用 `reference-section-title` 修改。示例文稿展示了 `bibliography` 与 `[@typst-docs]` 引用的写法。
+- 原生参考文献处理会将参考文献放在单独的内容页。示例文稿展示了 `bibliography` 与 `[@typst-docs]` 引用的写法。
 
 ### Markdown 组件
 
