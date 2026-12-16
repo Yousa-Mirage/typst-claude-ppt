@@ -17,6 +17,12 @@ $endif$
   footer: $if(footer)$true$else$false$endif$,
   toc: $if(toc)$true$else$false$endif$,
   accent: $if(accent)$true$else$false$endif$,
+$if(lang)$
+  lang: "$lang$",
+$endif$
+$if(region)$
+  region: "$region$",
+$endif$
   doc,
 )
 

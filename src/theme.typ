@@ -36,10 +36,10 @@
 // Components are evaluated before slides; resolve their accent color during layout.
 #let accent-color = state("claude-ppt-accent-color", colors.accent)
 
-#let theme(body, accent: true) = {
+#let theme(body, accent: true, lang: "zh", region: "CN") = {
   let highlight = if accent { colors.accent } else { colors.ink }
   let link-color = if accent { colors.accent.darken(20%) } else { colors.ink }
-  set text(font: fonts.serif, size: 12pt, fill: colors.ink, lang: "zh", region: "CN")
+  set text(font: fonts.serif, size: 12pt, fill: colors.ink, lang: lang, region: region)
   set par(leading: 0.65em, spacing: 1em, justify: false)
   show heading: set text(weight: "regular")
   set math.equation(numbering: none)

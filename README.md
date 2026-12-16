@@ -82,6 +82,8 @@ typship download https://github.com/yousa-mirage/typst-claude-ppt
 | `footer` | `true` | 控制封面之后的左侧页脚及右侧页码 |
 | `toc` | `true` | 是否生成目录 |
 | `accent` | `true` | 默认使用橙色强调色；设为 `false` 时关闭强调色 |
+| `lang` | `"zh"` | 文本语言，影响断行、连字符与引号样式 |
+| `region` | `auto` | 地区代码；`auto` 在 `lang` 为 `"zh"` 时取 `"CN"`，否则不设置 |
 
 ### 内容组件
 
@@ -145,7 +147,7 @@ quarto render slides.qmd
 
 ### 基本配置
 
-- `title`、`subtitle`、`date` 对应模板元数据。
+- `title`、`subtitle`、`date` 对应模板元数据；`lang`（如 `en-US`）会传给模板的 `lang` 与 `region`，未设置时默认中文。
 - `#` 开始章节页，`##` 开始内容页。编号、目录和续页标记沿用 Typst 模板的规则。
 - 默认 `ratio: 16/9`、`toc: true`、`footer: true`、`accent: true`。可以在格式配置中覆盖：
   ```yaml
