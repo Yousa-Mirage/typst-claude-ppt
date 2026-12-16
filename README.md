@@ -84,7 +84,7 @@ typship download https://github.com/yousa-mirage/typst-claude-ppt
 | `footer` | `true` | 控制封面之后的左侧页脚及右侧页码 |
 | `toc` | `true` | 是否生成目录 |
 | `accent` | `true` | 默认使用橙色强调色；设为 `false` 时关闭强调色 |
-| `lang` | `"zh"` | 文本语言，影响断行、连字符与引号样式 |
+| `lang` | `"zh"` | 文本语言，影响断行、连字符、引号样式与引号字体。为 `"zh"` 时目录标题为「目录」，作者以「、」分隔；其他语言使用 `Contents` 与 `, ` |
 | `region` | `auto` | 地区代码；`auto` 在 `lang` 为 `"zh"` 时取 `"CN"`，否则不设置 |
 
 ### 内容组件

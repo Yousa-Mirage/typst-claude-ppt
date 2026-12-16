@@ -60,10 +60,16 @@
   }
 }
 
-#let page-footer(title, authors) = context {
+// Interface words follow the deck language: Chinese for `zh`, English otherwise.
+#let interface-words(lang) = if lang == "zh" {
+  (contents: "目录", author-separator: "、")
+} else {
+  (contents: "Contents", author-separator: ", ")
+}
+
+#let page-footer(title, author-line) = context {
   set text(font: font-chain("sans", text.lang), size: 8pt, fill: colors.muted)
-  let author = authors.join("、")
-  let label = if authors.len() == 0 { plain(title) } else { plain(title) + " | " + author }
+  let label = if author-line == "" { plain(title) } else { plain(title) + " | " + author-line }
   let label = label.trim().replace(regex("\\s+"), " ")
   grid(
     columns: (1fr, auto),
@@ -123,7 +129,7 @@
   }
 }
 
-#let cover(title, subtitle, authors, date, highlight) = {
+#let cover(title, subtitle, author-line, date, highlight) = {
   set page(header: none, footer: none, margin: (..dimensions.margin, top: dimensions.cover-top))
   block(height: 100%, width: 100%, breakable: false)[
     #v(1fr)
@@ -139,8 +145,8 @@
     }
     #v(1fr)
     #context text(font: font-chain("sans", text.lang), size: 9pt, fill: colors.muted)[
-      #authors.join("、")
-      #if authors.len() > 0 and date != none {
+      #author-line
+      #if author-line != "" and date != none {
         h(0.7em)
         [·]
         h(0.7em)
@@ -164,10 +170,10 @@
   pagebreak(weak: true)
 }
 
-#let contents() = context {
+#let contents(title) = context {
   let target = section-heading.and(heading.where(outlined: true))
   if query(target).len() > 0 {
-    set page(header: header-label[目录])
+    set page(header: header-label(title))
     show outline.entry: it => block(above: 0pt, below: 10pt, breakable: false)[
       #link(it.element.location())[
         #grid(
@@ -210,6 +216,8 @@
   assert(type(authors) == array, message: "authors must be a string or an array of strings")
   assert(authors.all(it => type(it) == str), message: "authors must contain only strings")
   let authors = authors.filter(it => it.trim() != "")
+  let words = interface-words(lang)
+  let author-line = if authors.len() > 0 { authors.join(words.author-separator) } else { "" }
   let displayed-date = if type(date) == datetime { date.display("[year]-[month]-[day]") } else { date }
   // Strings and content (as passed by Quarto) still yield PDF metadata when they hold an ISO date.
   let iso-date = plain(date).trim().match(regex("^(\\d{4})-(\\d{2})-(\\d{2})$"))
@@ -230,7 +238,7 @@
     margin: dimensions.margin,
     header: running-title(),
     header-ascent: dimensions.header-ascent,
-    footer: if footer { page-footer(title, authors) },
+    footer: if footer { page-footer(title, author-line) },
     footer-descent: dimensions.footer-descent,
     numbering: none,
   )
@@ -248,8 +256,8 @@
   show bibliography: set heading(offset: 1, numbering: none, outlined: false)
 
   accent-color.update(highlight)
-  cover(title, subtitle, authors, displayed-date, highlight)
+  cover(title, subtitle, author-line, displayed-date, highlight)
   pagebreak(weak: true)
-  if toc { contents() }
+  if toc { contents(words.contents) }
   body
 }
