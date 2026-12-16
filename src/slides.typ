@@ -213,6 +213,8 @@
     // Give even an intentionally empty slide a page before the next heading.
     block(height: 0pt, above: 0pt, below: 0pt)
   }
+  // Only sections and topics carry numbers; skip the gap an empty number leaves.
+  show selector.or(..range(3, 7).map(level => heading.where(level: level))): set heading(numbering: none)
   show heading.where(level: 3): set text(size: 14pt)
   show heading.where(level: 4): set text(size: 12pt)
   // Bibliographies use content-slide headings and never advance heading numbers.
