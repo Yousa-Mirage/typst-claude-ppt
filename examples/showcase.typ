@@ -28,7 +28,7 @@
 
 == 中英文，自然地一起阅读
 
-Anthropic Serif Web Text 承接英文，思源宋体呈现中文。
+AnthropicSerif 承接英文，思源宋体呈现中文。
 
 #quote(attribution: [表达的原则])[
   先想清楚，再说清楚。

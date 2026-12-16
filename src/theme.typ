@@ -18,9 +18,9 @@
   cjk,
 )
 #let fonts = (
-  serif: font-chain("Anthropic Serif Web Text", "Source Han Serif SC"),
-  sans: font-chain("Anthropic Sans Web Text", "Source Han Sans SC"),
-  mono: font-chain("Anthropic Mono", "Source Han Serif SC"),
+  serif: font-chain("AnthropicSerif", "Source Han Serif SC"),
+  sans: font-chain("AnthropicSans", "Source Han Sans SC"),
+  mono: font-chain("AnthropicMono", "Source Han Serif SC"),
 )
 
 #let dimensions = (
