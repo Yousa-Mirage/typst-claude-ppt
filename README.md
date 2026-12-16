@@ -38,6 +38,8 @@ typship download https://github.com/yousa-mirage/typst-claude-ppt
 | 代码 | `AnthropicMono` → `Source Han Serif SC` |
 | 公式 | `Libertinus Math` → `New Computer Modern Math`（Typst 内置）→ `Source Han Serif SC` |
 
+`lang` 为中文、日文或韩文时，“” 等中西文共用的标点使用思源字体，撇号和单引号仍使用 Anthropic 字体；其他语言下，这些标点都使用 Anthropic 字体。
+
 ## 文稿写法
 
 ```typst

@@ -1,4 +1,4 @@
-#import "theme.typ": accent-color, colors, content-height, fonts
+#import "theme.typ": accent-color, colors, content-height, font-chain
 
 // A panel may move to the next page, but must fit on a whole content page.
 #let panel(body, fill: colors.raised, stroke: 0.5pt + colors.border, inset: 12pt, radius: 7pt) = layout(size => {
@@ -10,10 +10,18 @@
   result
 })
 
+#let panel-title(title) = if title != none {
+  context block(below: 10pt, text(
+    font: font-chain("sans", text.lang),
+    size: 11pt,
+    weight: "bold",
+    fill: colors.muted,
+    title,
+  ))
+}
+
 #let card(body, title: none) = panel[
-  #if title != none {
-    block(below: 10pt)[#text(font: fonts.sans, size: 11pt, weight: "bold", fill: colors.muted, title)]
-  }
+  #panel-title(title)
   #body
 ]
 
@@ -22,11 +30,7 @@
   stroke: (left: 2pt + accent-color.get()),
   radius: 3pt,
 )[
-  #if title != none {
-    block(below: 10pt)[
-      #text(font: fonts.sans, size: 11pt, weight: "bold", fill: colors.muted, title)
-    ]
-  }
+  #panel-title(title)
   #body
 ]
 

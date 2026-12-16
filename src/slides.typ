@@ -1,4 +1,4 @@
-#import "theme.typ": accent-color, colors, dimensions, fonts, theme
+#import "theme.typ": accent-color, colors, dimensions, font-chain, theme
 
 #let section-heading = heading.where(level: 1)
 #let content-heading = heading.where(level: 2)
@@ -61,7 +61,7 @@
 }
 
 #let page-footer(title, authors) = context {
-  set text(font: fonts.sans, size: 8pt, fill: colors.muted)
+  set text(font: font-chain("sans", text.lang), size: 8pt, fill: colors.muted)
   let author = authors.join("、")
   let label = if authors.len() == 0 { plain(title) } else { plain(title) + " | " + author }
   let label = label.trim().replace(regex("\\s+"), " ")
@@ -114,7 +114,8 @@
         columns: (1fr, auto),
         column-gutter: 14pt,
         align: (left + top, right + top),
-        numbered-title(latest), text(font: fonts.serif, size: 14pt, fill: colors.faint, numbering("(I)", continuation)),
+        numbered-title(latest),
+        text(font: font-chain("serif", text.lang), size: 14pt, fill: colors.faint, numbering("(I)", continuation)),
       ))
     } else {
       header-label(numbered-title(latest))
@@ -137,7 +138,7 @@
       text(size: 13pt, fill: colors.muted, subtitle)
     }
     #v(1fr)
-    #text(font: fonts.sans, size: 9pt, fill: colors.muted)[
+    #context text(font: font-chain("sans", text.lang), size: 9pt, fill: colors.muted)[
       #authors.join("、")
       #if authors.len() > 0 and date != none {
         h(0.7em)
@@ -173,7 +174,7 @@
           columns: (1fr, auto),
           column-gutter: 12pt,
           numbered-title(it.element),
-          text(font: fonts.sans, size: 9pt, fill: colors.faint, numbering(
+          text(font: font-chain("sans", text.lang), size: 9pt, fill: colors.faint, numbering(
             "1",
             ..counter(page).at(it.element.location()),
           )),

@@ -11,17 +11,24 @@
   code: rgb("8a2424"),
 )
 
-// Keep apostrophes in the Latin face alongside the surrounding letters.
-#let font-chain(latin, cjk) = (
-  (name: latin, covers: "latin-in-cjk"),
-  (name: latin, covers: regex("['‘’]")),
-  cjk,
+#let families = (
+  serif: ("AnthropicSerif", "Source Han Serif SC"),
+  sans: ("AnthropicSans", "Source Han Sans SC"),
+  mono: ("AnthropicMono", "Source Han Serif SC"),
 )
-#let fonts = (
-  serif: font-chain("AnthropicSerif", "Source Han Serif SC"),
-  sans: font-chain("AnthropicSans", "Source Han Sans SC"),
-  mono: font-chain("AnthropicMono", "Source Han Serif SC"),
-)
+#let cjk-langs = ("zh", "ja", "ko")
+
+// CJK text keeps punctuation shared with Latin, such as “”, in the CJK face, but
+// apostrophes stay with the surrounding Latin letters. Other languages set every
+// character the Latin face covers in that face.
+#let font-chain(kind, lang) = {
+  let (latin, cjk) = families.at(kind)
+  if lang in cjk-langs {
+    ((name: latin, covers: "latin-in-cjk"), (name: latin, covers: regex("['‘’]")), cjk)
+  } else {
+    (latin, cjk)
+  }
+}
 
 #let dimensions = (
   height: 10.5cm,
@@ -39,7 +46,7 @@
 #let theme(body, accent: true, lang: "zh", region: "CN") = {
   let highlight = if accent { colors.accent } else { colors.ink }
   let link-color = if accent { colors.accent.darken(20%) } else { colors.ink }
-  set text(font: fonts.serif, size: 12pt, fill: colors.ink, lang: lang, region: region)
+  set text(font: font-chain("serif", lang), size: 12pt, fill: colors.ink, lang: lang, region: region)
   set par(leading: 0.65em, spacing: 1em, justify: false)
   show heading: set text(weight: "regular")
   set math.equation(numbering: none)
@@ -62,7 +69,7 @@
   )
   set terms(spacing: 0.65em)
 
-  show raw: set text(font: fonts.mono)
+  show raw: set text(font: font-chain("mono", lang))
   show raw.where(block: false): it => box(
     fill: colors.surface,
     radius: 2pt,
@@ -109,11 +116,11 @@
   set table.cell(align: horizon)
   // Replacing a cell body requires keeping its resolved inset.
   show table.cell.where(y: 0): it => pad(..it.inset, align(center + horizon, it.body))
-  show table.header: set text(font: fonts.sans, weight: "bold")
-  show table.cell.where(y: 0): set text(font: fonts.sans, weight: "bold")
+  show table.header: set text(font: font-chain("sans", lang), weight: "bold")
+  show table.cell.where(y: 0): set text(font: font-chain("sans", lang), weight: "bold")
 
   set figure(gap: 7pt)
-  show figure.caption: set text(font: fonts.sans, size: 9pt, fill: colors.muted)
+  show figure.caption: set text(font: font-chain("sans", lang), size: 9pt, fill: colors.muted)
   show link: it => {
     if type(it.dest) == str {
       underline(stroke: 0.6pt + link-color, offset: 2pt, text(fill: link-color, it))
