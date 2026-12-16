@@ -1,3 +1,12 @@
+# Same minimum as the extension; the open range admits Quarto 1 and Quarto 2.
+quarto-required: ">=1.10"
+
+# Quarto 2 warns about ranges that admit both major versions; that is intended here.
+diagnostics:
+  Q-5-54:
+    level: off
+    reason: "The template supports both Quarto 1 and Quarto 2"
+
 project:
   type: default
   render:
