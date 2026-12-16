@@ -160,7 +160,7 @@ quarto render slides.qmd
       footer: false
       accent: false
   ```
-- 原生参考文献处理会将参考文献放在单独的内容页，可用 `reference-section-title` 修改标题。示例文稿展示了 `bibliography` 与 `[@typst-docs]` 引用的写法。
+- 原生参考文献处理会将参考文献放在单独的内容页。标题默认随 `lang` 由 Typst 决定（中文为「参考文献」，英文为 `Bibliography`），可用 `reference-section-title` 修改。示例文稿展示了 `bibliography` 与 `[@typst-docs]` 引用的写法。
 
 ### Markdown 组件
 
