@@ -1,4 +1,3 @@
-#import "@preview/numbly:0.1.0": numbly
 #import "theme.typ": accent-color, colors, dimensions, fonts, theme
 
 #let section-heading = heading.where(level: 1)
@@ -14,6 +13,22 @@
   } else if body.func() == smartquote {
     if body.at("double", default: true) { "\"" } else { "'" }
   } else if body.func() in (space-elem, linebreak, parbreak) { " " } else { "" }
+}
+
+// Sections number as `1`, topics under them as `1.1`; without sections, topics
+// number as `1`. Deeper headings stay unnumbered. Numbering runs in context.
+#let heading-numbering(..nums) = {
+  let nums = nums.pos()
+  if nums.len() == 1 {
+    numbering("1", ..nums)
+  } else if nums.len() == 2 {
+    let (section, topic) = nums
+    if section > 0 {
+      numbering("1.1", section, topic)
+    } else if query(section-heading).len() == 0 {
+      numbering("1", topic)
+    }
+  }
 }
 
 #let compact-label(label, width) = context {
@@ -180,19 +195,7 @@
 
   set document(title: title, author: authors, date: if type(date) == datetime { date } else { none })
   show: theme.with(accent: accent)
-  show: body => context {
-    let has-sections = query(section-heading).len() > 0
-    set heading(numbering: numbly(
-      "{1}",
-      (section, topic) => if section > 0 {
-        numbering("1.1", section, topic)
-      } else if not has-sections {
-        numbering("1", topic)
-      },
-      default: none,
-    ))
-    body
-  }
+  set heading(numbering: heading-numbering)
   set page(
     width: dimensions.height * ratio,
     height: dimensions.height,
