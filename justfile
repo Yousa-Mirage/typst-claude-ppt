@@ -35,6 +35,13 @@ docs:
 # Rebuild every example PDF and screenshot.
 all: build quarto docs
 
+alias fmt := format
+
+# The other Quarto partials hold Pandoc template syntax, which typstyle cannot parse.
+# Format the Typst sources with typstyle.
+format:
+    typstyle --inplace --line-width 120 src template examples _extensions/claude-ppt/typst-template.typ
+
 # Install the current package into the @local namespace.
 install:
     typship install local
