@@ -12,6 +12,5 @@ project:
   render:
     - examples/quarto.qmd
 
-format:
-  claude-ppt-typst:
-    font-paths: fonts
+# Top level rather than under `format: claude-ppt-typst:`, which Quarto 2 ignores.
+font-paths: fonts
