@@ -2,3 +2,7 @@ project:
   type: default
   render:
     - examples/quarto.qmd
+
+format:
+  claude-ppt-typst:
+    font-paths: fonts
